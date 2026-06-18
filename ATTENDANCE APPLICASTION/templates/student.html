@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Student Portal - SLTIET UMS</title>
+    <link rel="icon" type="image/jpeg" href="{{ url_for('static', filename='images/logo.jpg') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='student_style.css') }}">
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#22245b">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="app-header">
+            <div class="header-title">
+                <h2 id="studentNameDisplay">Hello, Student</h2>
+                <p>Student Portal <span id="studentRollDisplay"
+                        style="font-size: 0.8rem; color: #cbd5e1; margin-left: 5px;"></span></p>
+            </div>
+            <div class="header-actions">
+                <div class="icon-btn" onclick="openNotifications()" style="position: relative;">
+                    <i class="fa-solid fa-bell"></i>
+                    <span id="notifBadge"
+                        style="display: none; position: absolute; top: -5px; right: -5px; width: 10px; height: 10px; background: #ef4444; border-radius: 50%; border: 2px solid white;"></span>
+                </div>
+                <div class="icon-btn" onclick="window.location.href='/profile'">
+                    <i class="fa-solid fa-user-gear"></i>
+                </div>
+                <div class="icon-btn logout" onclick="handleLogout()">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            function handleLogout() {
+                localStorage.clear();
+                window.location.href = '/logout';
+            }
+        </script>
+
+        <div class="grid">
+
+            <!-- Row 1 -->
+            <div class="card" onclick="window.location.href='/attendance'">
+                <i class="fa-solid fa-user-check icon"></i>
+                <p>Attendance</p>
+            </div>
+
+            <div class="card" onclick="window.location.href='/mid_exam'">
+                <i class="fa-solid fa-file-pen icon"></i>
+                <p>Mid-Exam</p>
+            </div>
+
+            <!-- Row 2 -->
+            <div class="card" onclick="window.location.href='/fees'">
+                <i class="fa-solid fa-wallet icon"></i>
+                <p>Fee Details</p>
+            </div>
+
+            <div class="card" onclick="window.location.href='/leave_application'">
+                <i class="fa-regular fa-address-card icon"></i>
+                <p>Leave Application</p>
+            </div>
+
+            <div class="card" onclick="openAcademicDoc('calendar')">
+                <i class="fa-duotone fa-regular fa-calendar-days icon"></i>
+                <p>Academic Calendar</p>
+            </div>
+
+            <div class="card" onclick="openAcademicDoc('timetable')">
+                <i class="fa-solid fa-calendar-check icon"></i>
+                <p>Time Table</p>
+            </div>
+
+            <div class="card" onclick="openAcademicDoc('syllabus')">
+                <i class="fa-solid fa-book icon"></i>
+                <p>Syllabus</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Notifications Modal -->
+    <div id="notifModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Notifications</h3>
+                <button class="close-modal" onclick="closeNotifModal()">&times;</button>
+            </div>
+            <div id="notifList" style="max-height: 400px; overflow-y: auto; padding: 10px 0;">
+                <!-- Notifications will be listed here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Semester Selection Modal (Student) -->
+    <div id="semModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Select Your Semester</h3>
+                <button class="close-modal" onclick="closeSemModal()">&times;</button>
+            </div>
+            <div class="form-group">
+                <label>CSE Semester</label>
+                <select id="studentSem" class="form-control">
+                    <option value="sem1">Semester 1</option>
+                    <option value="sem2">Semester 2</option>
+                    <option value="sem3">Semester 3</option>
+                    <option value="sem4">Semester 4</option>
+                    <option value="sem5">Semester 5</option>
+                    <option value="sem6">Semester 6</option>
+                    <option value="sem7">Semester 7</option>
+                    <option value="sem8">Semester 8</option>
+                </select>
+            </div>
+            <button class="btn-premium" onclick="viewTimetable()">
+                <i class="fa-solid fa-eye"></i> View Time Table
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const semModal = document.getElementById('semModal');
+
+        async function openAcademicDoc(type) {
+            try {
+                const response = await fetch('/api/academic_data');
+                const data = await response.json();
+
+                if (type === 'calendar') {
+                    if (data.calendar) {
+                        window.open(data.calendar, '_blank');
+                    } else {
+                        alert('Academic Calendar not yet uploaded');
+                    }
+                } else if (type === 'syllabus') {
+                    if (data.syllabus) {
+                        window.open(data.syllabus, '_blank');
+                    } else {
+                        alert('Syllabus not yet uploaded');
+                    }
+                } else if (type === 'timetable') {
+                    semModal.style.display = 'block';
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Failed to load academic data');
+            }
+        }
+
+        function closeSemModal() {
+            semModal.style.display = 'none';
+        }
+
+        async function viewTimetable() {
+            const sem = document.getElementById('studentSem').value;
+            try {
+                const response = await fetch('/api/academic_data');
+                const data = await response.json();
+
+                if (data.timetable && data.timetable[sem]) {
+                    window.open(data.timetable[sem], '_blank');
+                    closeSemModal();
+                } else {
+                    alert('Time Table for this semester is not yet uploaded');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Failed to load timetable');
+            }
+        }
+
+        function openNotifications() {
+            const modal = document.getElementById('notifModal');
+            const list = document.getElementById('notifList');
+            const badge = document.getElementById('notifBadge');
+
+            let notifications = JSON.parse(localStorage.getItem('notifications')) || [];
+
+            if (notifications.length === 0) {
+                list.innerHTML = '<p style="text-align: center; color: var(--text-muted); padding: 20px;">No new notifications</p>';
+            } else {
+                list.innerHTML = notifications.reverse().map(n => `
+                <div style="padding: 15px; border-bottom: 1px solid #f1f5f9; background: ${n.read ? 'white' : 'rgba(247, 148, 30, 0.05)'}; border-radius: 12px; margin-bottom: 8px;">
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 5px;">
+                        <span style="font-weight: 700; color: var(--primary); font-size: 0.95rem;">${n.status === 'Approved' ? '✅ Leave Approved' : '❌ Leave Declined'}</span>
+                        <small style="color: var(--text-muted); font-size: 0.75rem;">${n.time}</small>
+                    </div>
+                    <p style="font-size: 0.85rem; color: var(--text-main); margin: 0;">${n.message}</p>
+                </div>
+            `).join('');
+
+                // Mark all as read
+                notifications.forEach(n => n.read = true);
+                localStorage.setItem('notifications', JSON.stringify(notifications));
+                badge.style.display = 'none';
+            }
+
+            modal.style.display = 'block';
+        }
+
+        function closeNotifModal() {
+            document.getElementById('notifModal').style.display = 'none';
+        }
+
+        function checkNewNotifications() {
+            const badge = document.getElementById('notifBadge');
+            const notifications = JSON.parse(localStorage.getItem('notifications')) || [];
+            const hasUnread = notifications.some(n => !n.read);
+            badge.style.display = hasUnread ? 'block' : 'none';
+        }
+
+        // Initialize
+        const sName = localStorage.getItem('studentName');
+        const sRoll = localStorage.getItem('studentRoll');
+        if (!sRoll) {
+            window.location.href = '/login'; // Redirect to login if not authenticated
+        } else {
+            document.getElementById('studentNameDisplay').textContent = 'Hello, ' + (sName || 'Student');
+            document.getElementById('studentRollDisplay').textContent = '(' + sRoll + ')';
+        }
+
+        checkNewNotifications();
+        setInterval(checkNewNotifications, 3000);
+
+        // Listen for changes to localStorage (e.g., name update from profile)
+        window.addEventListener('storage', (event) => {
+            if (event.key === 'studentName') {
+                document.getElementById('studentNameDisplay').textContent = 'Hello, ' + (event.newValue || 'Student');
+            }
+        });
+
+        window.onclick = (event) => {
+            if (event.target == semModal) closeSemModal();
+            if (event.target == document.getElementById('notifModal')) closeNotifModal();
+        };
+    </script>
+
+</body>
+
+</html>

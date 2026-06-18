@@ -1,0 +1,15 @@
+flask
+flask-bcrypt
+flask-login
+flask-sqlalchemy
+mysql-connector-python
+opencv-python
+numpy
+pandas
+pillow
+pyttsx3
+SpeechRecognition
+
+openpyxl
+flask-cors
+

@@ -1,0 +1,6 @@
+{
+    "python.defaultInterpreterPath": "ATTENDANCE APPLICASTION\\venv\\Scripts\\python.exe",
+    "python.analysis.extraPaths": [
+        "ATTENDANCE APPLICASTION\\venv\\Lib\\site-packages"
+    ]
+}

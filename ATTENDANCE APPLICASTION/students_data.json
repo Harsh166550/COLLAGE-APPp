@@ -1,0 +1,367 @@
+[
+    {
+        "name": "BHANDERI CHAND VIJAYBHAI",
+        "roll": "240890131001",
+        "class": "CE24"
+    },
+    {
+        "name": "BHARGAV",
+        "roll": "240890131002",
+        "class": "CE24"
+    },
+    {
+        "name": "BHIMANI DEEP HARKISHAN",
+        "roll": "240890131003",
+        "class": "CE24"
+    },
+    {
+        "name": "CHAUHAN ISMAIL MURTAZABHAI",
+        "roll": "240890131004",
+        "class": "CE24"
+    },
+    {
+        "name": "CHAVDA SUNIL KARANABHAI",
+        "roll": "240890131005",
+        "class": "CE24"
+    },
+    {
+        "name": "DAFDA KEVIN UMESHKUMAR",
+        "roll": "240890131006",
+        "class": "CE24"
+    },
+    {
+        "name": "GHADIYA SHREYA RASIKBHAI",
+        "roll": "240890131007",
+        "class": "CE24"
+    },
+    {
+        "name": "GHETIYA ARCHANA HEMATBHAI",
+        "roll": "240890131008",
+        "class": "CE24"
+    },
+    {
+        "name": "JOSHI HARSHVARDHAN",
+        "roll": "240890131009",
+        "class": "CE24"
+    },
+    {
+        "name": "KANANI BHAGAVAT JAYESHBHAI",
+        "roll": "240890131010",
+        "class": "CE24"
+    },
+    {
+        "name": "KANERIYA KHUSHIBEN HARESHBHAI",
+        "roll": "240890131011",
+        "class": "CE24"
+    },
+    {
+        "name": "Kundaliya Khushi jigneshbhai",
+        "roll": "240890131012",
+        "class": "CE24"
+    },
+    {
+        "name": "MENDAPARA RENVI KISHORBHAI",
+        "roll": "240890131013",
+        "class": "CE24"
+    },
+    {
+        "name": "MOKARIYA HEMALI HARDASBHAI",
+        "roll": "240890131014",
+        "class": "CE24"
+    },
+    {
+        "name": "NANDASANA KRISH BALADEVBHAI",
+        "roll": "240890131015",
+        "class": "CE24"
+    },
+    {
+        "name": "NIMAVAT DENISHA NILESHBHAI",
+        "roll": "240890131016",
+        "class": "CE24"
+    },
+    {
+        "name": "PANARA JENISH VIMALBHAI",
+        "roll": "240890131017",
+        "class": "CE24"
+    },
+    {
+        "name": "PARMAR SUJAL LAXMANBHAI",
+        "roll": "240890131018",
+        "class": "CE24"
+    },
+    {
+        "name": "PATEL SONU LAKSHAMANBHAI",
+        "roll": "240890131019",
+        "class": "CE24"
+    },
+    {
+        "name": "PITRODA JANVI DILIPBHAI",
+        "roll": "240890131020",
+        "class": "CE24"
+    },
+    {
+        "name": "SANKHARVA DHRUV SURESHBHAI",
+        "roll": "240890131022",
+        "class": "CE24"
+    },
+    {
+        "name": "VYAS SNEHA VIJAYBHAI",
+        "roll": "240890131023",
+        "class": "CE24"
+    },
+    {
+        "name": "sorathiya ayushi",
+        "roll": "240890131024",
+        "class": "CE24"
+    },
+    {
+        "name": "THAKUR AMIT RAJESHBHAI",
+        "roll": "240890131025",
+        "class": "CE24"
+    },
+    {
+        "name": "VASANI JUHI RAJESHBHAI",
+        "roll": "240890131026",
+        "class": "CE24"
+    },
+    {
+        "name": "ZALAVADIYA JEEL TUSHARBHAI",
+        "roll": "240890131028",
+        "class": "CE24"
+    },
+    {
+        "name": "BHATT VASU",
+        "roll": "240890131029",
+        "class": "CE24"
+    },
+    {
+        "name": "AJANI HETVI AMITBHAI",
+        "roll": "250893131001",
+        "class": "CE24"
+    },
+    {
+        "name": "AKBARI AMISHABEN HARESHBHAI",
+        "roll": "250893131002",
+        "class": "CE24"
+    },
+    {
+        "name": "ARJUN JASMINBHAI OZA",
+        "roll": "250893131003",
+        "class": "CE24"
+    },
+    {
+        "name": "BABARIYA NAITIK GIRISHBHAI",
+        "roll": "250893131005",
+        "class": "CE24"
+    },
+    {
+        "name": "BAKORI FARGI SANDIPBHAI",
+        "roll": "250893131006",
+        "class": "CE24"
+    },
+    {
+        "name": "BAMBHAROLIYA DAKSH KIRITBHAI",
+        "roll": "250893131007",
+        "class": "CE24"
+    },
+    {
+        "name": "CHAUHAN VAISHALI RAMESHBHAI",
+        "roll": "250893131008",
+        "class": "CE24"
+    },
+    {
+        "name": "CHAVDA KARTIK BHARATBHAI",
+        "roll": "250893131009",
+        "class": "CE24"
+    },
+    {
+        "name": "DEVANGI SAPANA GAGANSINH",
+        "roll": "250893131010",
+        "class": "CE24"
+    },
+    {
+        "name": "DHOKIYA RASHMI ASHOKBHAI",
+        "roll": "250893131011",
+        "class": "CE24"
+    },
+    {
+        "name": "GHEDIYA KHUSHI DEVJIBHAI",
+        "roll": "250893131012",
+        "class": "CE24"
+    },
+    {
+        "name": "GHELANI FORAM GHANSHYAMBHAI",
+        "roll": "250893131013",
+        "class": "CE24"
+    },
+    {
+        "name": "GOHEL BHARGAV JAGDISHBHAI",
+        "roll": "250893131014",
+        "class": "CE24"
+    },
+    {
+        "name": "GONDALIYA HINAL BHARATBHAI",
+        "roll": "250893131015",
+        "class": "CE24"
+    },
+    {
+        "name": "JETHVA GHANSHYAM PIYUSHBHAI",
+        "roll": "250893131016",
+        "class": "CE24"
+    },
+    {
+        "name": "JETHVA MAHEK NARENDRA",
+        "roll": "250893131017",
+        "class": "CE24"
+    },
+    {
+        "name": "JOSHI ANJALI RAJESHBHAI",
+        "roll": "250893131018",
+        "class": "CE24"
+    },
+    {
+        "name": "KANZARIYA HEER SURESHBHAI",
+        "roll": "250893131019",
+        "class": "CE24"
+    },
+    {
+        "name": "KAVANI JINAL RAJESHBHAI",
+        "roll": "250893131020",
+        "class": "CE24"
+    },
+    {
+        "name": "KUBAVAT RUSHITKUMAR ASHWINBHAI",
+        "roll": "250893131021",
+        "class": "CE24"
+    },
+    {
+        "name": "MAGHUDIYA SOHIL HASMUKHBHAI",
+        "roll": "250893131022",
+        "class": "CE24"
+    },
+    {
+        "name": "MAKWANA VIVEK MADHUBHAI",
+        "roll": "250893131023",
+        "class": "CE24"
+    },
+    {
+        "name": "MEHTA TANISHA NIMESHKUMAR",
+        "roll": "250893131024",
+        "class": "CE24"
+    },
+    {
+        "name": "MEVADA HARSH VIJAYBHAI",
+        "roll": "250893131025",
+        "class": "CE24"
+    },
+    {
+        "name": "NAKUM DISHA PRAFULBHAI",
+        "roll": "250893131026",
+        "class": "CE24"
+    },
+    {
+        "name": "NASIT MINTU RAMJIBHAI",
+        "roll": "250893131027",
+        "class": "CE24"
+    },
+    {
+        "name": "NATHANI HARSHIL JITENDRABHAI",
+        "roll": "250893131028",
+        "class": "CE24"
+    },
+    {
+        "name": "PAMBHAR KUSH DINESHBHAI",
+        "roll": "250893131029",
+        "class": "CE24"
+    },
+    {
+        "name": "PANDYA YUG YOGESHBHAI",
+        "roll": "250893131030",
+        "class": "CE24"
+    },
+    {
+        "name": "PANSURIYA ARYAN RAMESHBHAI",
+        "roll": "250893131031",
+        "class": "CE24"
+    },
+    {
+        "name": "PARKHIYA HENIL NILESHBHAI",
+        "roll": "250893131032",
+        "class": "CE24"
+    },
+    {
+        "name": "PARMAR HARDIK ASHOKBHAI",
+        "roll": "250893131033",
+        "class": "CE24"
+    },
+    {
+        "name": "PATOLIYA SAKSHEE VINODBHAI",
+        "roll": "250893131034",
+        "class": "CE24"
+    },
+    {
+        "name": "RABADIYA JINAL HEMATBHAI",
+        "roll": "250893131035",
+        "class": "CE24"
+    },
+    {
+        "name": "RAITHATHA DHANANJAY KAMLESHBHAI",
+        "roll": "250893131036",
+        "class": "CE24"
+    },
+    {
+        "name": "RATHOD CHARMIBEN CHANDRESHBHAI",
+        "roll": "250893131037",
+        "class": "CE24"
+    },
+    {
+        "name": "RATHOD YASHKUMAR CHANDRESHBHAI",
+        "roll": "250893131038",
+        "class": "CE24"
+    },
+    {
+        "name": "SAKARIYA MOHIT RAMJIBHAI",
+        "roll": "250893131039",
+        "class": "CE24"
+    },
+    {
+        "name": "SAKHIYA PARTH GIRISHBHAI",
+        "roll": "250893131040",
+        "class": "CE24"
+    },
+    {
+        "name": "TOLIYA UTTAM VIRAMBHAI",
+        "roll": "250893131041",
+        "class": "CE24"
+    },
+    {
+        "name": "TRIVEDI JEET HITESHKUMAR",
+        "roll": "250893131042",
+        "class": "CE24"
+    },
+    {
+        "name": "VADHAVANA DRASHTI SATISHBHAI",
+        "roll": "250893131043",
+        "class": "CE24"
+    },
+    {
+        "name": "VAISHNAV TUSHAR HEMENDRABHAI",
+        "roll": "250893131044",
+        "class": "CE24"
+    },
+    {
+        "name": "VAKATAR MIHIR DHANJIBHAI",
+        "roll": "250893131045",
+        "class": "CE24"
+    },
+    {
+        "name": "VEGAD KHUSHI MAHESHBHAI",
+        "roll": "250893131046",
+        "class": "CE24"
+    },
+    {
+        "name": "VRUSHANGI PADARIYA",
+        "roll": "250893131047",
+        "class": "CE24"
+    }
+]

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Faculty Portal - SLTIET UMS</title>
+    <link rel="icon" type="image/jpeg" href="static/images/logo.jpg">
+    <link rel="stylesheet" href="static/student_style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#22245b">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <script src="config.js"></script>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="app-header">
+            <div class="header-title">
+                <h2>Faculty Dashboard</h2>
+                <p>Academic Management</p>
+            </div>
+            <div class="header-actions">
+                <div class="icon-btn" onclick="window.location.href='profile.html'">
+                    <i class="fa-solid fa-user-gear"></i>
+                </div>
+                <div class="icon-btn logout" onclick="handleLogout()">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            // Session Check
+            if (localStorage.getItem('userRole') !== 'teacher') {
+                window.location.href = 'login.html';
+            }
+
+            function handleLogout() {
+                localStorage.clear();
+                window.location.href = 'login.html';
+            }
+        </script>
+
+        <div class="grid">
+
+            <!-- Row 1 -->
+            <div class="card" onclick="window.location.href='teacher_attendance.html'">
+                <i class="fa-solid fa-user-check icon"></i>
+                <p>Attendance Entry</p>
+            </div>
+
+            <div class="card" onclick="openUploadModal('timetable')">
+                <i class="fa-solid fa-calendar-check icon"></i>
+                <p>Time Table</p>
+            </div>
+
+            <div class="card" onclick="window.location.href='F_mid_exam.html'">
+                <i class="fa-solid fa-file-pen icon"></i>
+                <p>Mid-Exam Entry</p>
+            </div>
+
+            <div class="card" onclick="window.location.href='student_management.html'">
+                <i class="fa-solid fa-users-gear icon"></i>
+                <p>Faculty Personal</p>
+            </div>
+
+            <!-- Row 2 -->
+            <div class="card" onclick="window.location.href='leave_approvals.html'">
+                <i class="fa-regular fa-address-card icon"></i>
+                <p>Leave Approvals</p>
+                <span id="pendingCount"
+                    style="display: none; background: #ef4444; color: white; border-radius: 50%; width: 20px; height: 20px; font-size: 0.7rem; display: flex; align-items: center; justify-content: center; position: absolute; top: 15px; right: 15px; font-weight: 700; border: 2px solid white;"></span>
+            </div>
+
+            <div class="card" onclick="openUploadModal('calendar')">
+                <i class="fa-duotone fa-regular fa-calendar-days icon"></i>
+                <p>Academic Calendar</p>
+            </div>
+
+            <div class="card" onclick="openUploadModal('syllabus')">
+                <i class="fa-solid fa-book icon"></i>
+                <p>Syllabus Management</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Upload Modal -->
+    <div id="uploadModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Upload PDF</h3>
+                <button class="close-modal" onclick="closeModal()">&times;</button>
+            </div>
+            <form id="uploadForm">
+                <input type="hidden" id="uploadCategory" name="category">
+
+                <div id="semesterSelect" class="form-group" style="display: none;">
+                    <label>Select Semester (CSE)</label>
+                    <select id="semester" name="semester" class="form-control">
+                        <option value="sem1">Semester 1</option>
+                        <option value="sem2">Semester 2</option>
+                        <option value="sem3">Semester 3</option>
+                        <option value="sem4">Semester 4</option>
+                        <option value="sem5">Semester 5</option>
+                        <option value="sem6">Semester 6</option>
+                        <option value="sem7">Semester 7</option>
+                        <option value="sem8">Semester 8</option>
+                    </select>
+                </div>
+
+                <div class="upload-area" onclick="document.getElementById('fileInput').click()">
+                    <i class="fa-solid fa-file-pdf"></i>
+                    <p id="fileNameDisplay">Click to select PDF or drag and drop</p>
+                    <input type="file" id="fileInput" name="file" accept=".pdf" style="display: none;"
+                        onchange="handleFileSelect(this)">
+                </div>
+
+                <button type="submit" class="btn-premium">
+                    <i class="fa-solid fa-cloud-arrow-up"></i> Upload Now
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const modal = document.getElementById('uploadModal');
+        const uploadForm = document.getElementById('uploadForm');
+        const semesterSelect = document.getElementById('semesterSelect');
+        const modalTitle = document.getElementById('modalTitle');
+        const categoryInput = document.getElementById('uploadCategory');
+        const fileNameDisplay = document.getElementById('fileNameDisplay');
+
+        function openUploadModal(category) {
+            modal.style.display = 'block';
+            categoryInput.value = category;
+            fileNameDisplay.innerText = 'Click to select PDF or drag and drop';
+            uploadForm.reset();
+
+            if (category === 'timetable') {
+                modalTitle.innerText = 'Upload Time Table';
+                semesterSelect.style.display = 'block';
+            } else if (category === 'calendar') {
+                modalTitle.innerText = 'Upload Academic Calendar';
+                semesterSelect.style.display = 'none';
+            } else {
+                modalTitle.innerText = 'Upload Syllabus';
+                semesterSelect.style.display = 'none';
+            }
+        }
+
+        function closeModal() {
+            modal.style.display = 'none';
+        }
+
+        function handleFileSelect(input) {
+            if (input.files.length > 0) {
+                fileNameDisplay.innerText = input.files[0].name;
+                fileNameDisplay.style.color = 'var(--primary)';
+            }
+        }
+
+        uploadForm.onsubmit = async (e) => {
+            e.preventDefault();
+            const formData = new FormData(uploadForm);
+
+            try {
+                const response = await fetch(API_BASE_URL + '/api/upload_academic', {
+                    method: 'POST',
+                    body: formData
+                });
+                const result = await response.json();
+
+                if (result.status === 'success') {
+                    alert('Uploaded successfully!');
+                    closeModal();
+                } else {
+                    alert('Upload failed: ' + result.message);
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('An error occurred during upload');
+            }
+        };
+
+        window.onclick = (event) => {
+            if (event.target == modal) closeModal();
+        };
+
+        function updatePendingBadge() {
+            const leaves = JSON.parse(localStorage.getItem('leaves')) || [];
+            const pending = leaves.filter(l => l.status === 'Pending').length;
+            const badge = document.getElementById('pendingCount');
+            if (pending > 0) {
+                badge.innerText = pending;
+                badge.style.display = 'flex';
+            } else {
+                badge.style.display = 'none';
+            }
+        }
+        updatePendingBadge();
+        setInterval(updatePendingBadge, 3000);
+    </script>
+
+</body>
+
+</html>
